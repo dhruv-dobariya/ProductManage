@@ -3,19 +3,20 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 
 function ProductDetails({ id }) {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+ 
   useEffect(() => {
     async function fetchProduct() {
       try {
         setLoading(true);
         setError("");
 
+       
         const savedProducts = JSON.parse(
           localStorage.getItem("newProducts") || "[]"
         );
@@ -29,6 +30,7 @@ function ProductDetails({ id }) {
           return;
         }
 
+        // Fetch from DummyJSON API
         const response = await fetch(
           `https://dummyjson.com/products/${id}`
         );
@@ -64,6 +66,7 @@ function ProductDetails({ id }) {
     );
   }
 
+ 
   if (error || !product) {
     return (
       <div className="container py-5 text-center">
@@ -84,6 +87,7 @@ function ProductDetails({ id }) {
   return (
     <main className="container py-5">
 
+
       <div className="mb-4">
         <Link
           href="/"
@@ -93,28 +97,28 @@ function ProductDetails({ id }) {
         </Link>
       </div>
 
+
       <div className="card border-0 shadow-sm rounded-4 overflow-hidden">
 
         <div className="row g-0">
 
+   
           <div className="col-12 col-lg-6 bg-light">
 
             <div className="detail-image-wrapper">
-              <Image
+              <img
                 src={
                   product.thumbnail ||
                   "https://placehold.co/500x400?text=Product"
                 }
                 alt={product.title}
                 className="detail-image"
-                width={500}
-                height={400}
-                sizes="(max-width: 991px) 100vw, 50vw"
               />
             </div>
 
           </div>
 
+   
           <div className="col-12 col-lg-6">
 
             <div className="card-body p-4 p-md-5">
