@@ -1,36 +1,232 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛍️ Product Management Application
 
-## Getting Started
+A responsive **Product Management Application** built using **Next.js, React.js, JavaScript, and Bootstrap 5**. This application allows users to view products, search products, check product details, and add new products.
 
-First, run the development server:
+---
+
+## 🚀 Features
+
+- 🏠 **Home Page** – Display all available products.
+- 🔍 **Search Products** – Search products by name.
+- 📦 **Product Listing** – Display product images, titles, prices, and categories.
+- 👁️ **Product Details** – View complete information about individual products.
+- ➕ **Add Product** – Add new products using a form.
+- ✅ **Form Validation** – Validate required fields before submission.
+- 💾 **Local Storage** – Save newly added products in the browser.
+- 📱 **Responsive Design** – Compatible with desktop, tablet, and mobile devices.
+- ⏳ **Loading State** – Display loading indicators while fetching data.
+- ⚠️ **Error Handling** – Show error messages when API requests fail.
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| ⚛️ Next.js | React framework |
+| ⚛️ React.js | Frontend development |
+| 💻 JavaScript | Application functionality |
+| 🎨 Bootstrap 5 | Responsive UI design |
+| 🌐 DummyJSON API | Product data |
+| 💾 Local Storage | Store newly added products |
+| 📦 NPM | Package management |
+| 🖥️ VS Code | Code editor |
+
+---
+
+## 📋 Requirements
+
+Before running this project, install:
+
+- Node.js
+- NPM
+- Visual Studio Code
+- Web Browser
+
+---
+
+## ⚙️ Installation & Setup
+
+**Step 1: Clone the Repository**
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+**Step 2: Open Project Folder**
+
+```bash
+cd product-app
+```
+
+**Step 3: Install Dependencies**
+
+```bash
+npm install
+```
+
+**Step 4: Install Bootstrap 5**
+
+```bash
+npm install bootstrap
+```
+
+**Step 5: Run the Development Server**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Step 6: Open in Browser**
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 📂 Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+product-app/
+│
+├── app/
+│   ├── add-product/
+│   │   └── page.js
+│   │
+│   ├── products/
+│   │   └── [id]/
+│   │       └── page.js
+│   │
+│   ├── componets/
+│   │   ├── Navbar.jsx
+│   │   ├── ProductList.jsx
+│   │   └── ProductDetails.jsx
+│   │
+│   ├── favicon.ico
+│   ├── globals.css
+│   ├── layout.js
+│   └── page.js
+│
+├── public/
+│
+├── package.json
+├── package-lock.json
+└── README.md
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🌐 API Integration
 
-## Deploy on Vercel
+This project uses the DummyJSON API to fetch and display product information.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Base URL:**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+https://dummyjson.com
+```
+
+| Method | API Endpoint | Description |
+|---|---|---|
+| GET | `/products?limit=0` | Fetch all products |
+| GET | `/products/search?q=...` | Search products |
+| GET | `/products/{id}` | Get product details |
+| POST | `/products/add` | Add a product |
+
+**Example API Request:**
+
+```javascript
+fetch("https://dummyjson.com/products?limit=0")
+  .then((response) => response.json())
+  .then((data) => {
+    console.log(data.products);
+  })
+  .catch((error) => {
+    console.error("Error:", error);
+  });
+```
+
+---
+
+## 📌 Application Routes
+
+| Route | Description |
+|---|---|
+| `/` | 🏠 Home Page – Product Listing |
+| `/add-product` | ➕ Add New Product |
+| `/products/[id]` | 👁️ Product Details |
+
+---
+
+## 💾 Data Storage
+
+- Existing products are fetched from the DummyJSON API.
+- Newly added products are saved in browser `localStorage`.
+- Local products are displayed along with API products.
+- Local products remain available in the same browser until local storage is cleared.
+
+**Note:** DummyJSON is a testing API. Its POST endpoint simulates adding a product; it does not permanently save the product on the server. This project uses browser localStorage for newly added products.
+
+---
+
+## 📱 Responsive Design
+
+The application uses Bootstrap 5 responsive classes to support:
+
+- 💻 Desktop
+- 📱 Mobile
+- 📲 Tablet
+
+---
+
+## ▶️ Available Commands
+
+```bash
+npm run dev
+```
+Start the development server.
+
+```bash
+npm run build
+```
+Build the application for production.
+
+```bash
+npm run start
+```
+Start the production server after building.
+
+```bash
+npm run lint
+```
+Run the project's lint script.
+
+---
+
+## 🔮 Future Improvements
+
+- ✏️ Edit Product
+- 🗑️ Delete Product
+- 🔐 User Authentication
+- 📊 Admin Dashboard
+- 🗄️ Database Integration
+- ☁️ Cloud Deployment
+
+---
+
+## 👨‍💻 Developer
+
+**Name:** Dhruv Dobariya
+
+**Project:** Product Management Application
+
+**Technology:** Next.js | React.js | JavaScript | Bootstrap 5
+
+---
+
+## ⭐ Support
+
+If you like this project, please give it a ⭐ on GitHub!
+
+**Thank You! ❤️**
